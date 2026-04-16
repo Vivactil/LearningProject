@@ -8,6 +8,12 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 
+#include"EnhancedInputComponent.h"
+#include"EnhancedInputSubsystems.h"
+#include"Components/InputComponent.h"
+#include"InputAction.h"
+#include"Gameframework/Controller.h"
+
 #include "PlayerCharacter.generated.h"
 
 /**
@@ -25,7 +31,36 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
 	UCameraComponent * Camera;
 	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UInputMappingContext* InputMappingContext;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UInputAction* MoveAction;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UInputAction* JumpAction;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UInputAction* AttackAction;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UInputAction* ParryAction;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UInputAction* RunAction;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	bool bIsAlive =	true;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	bool bCanMove =	true;
+	
+	
 	APlayerCharacter();
 	virtual void BeginPlay() override;
 	virtual void Tick( float DeltaSeconds ) override;
+	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+	
+	void Move(const FInputActionValue& value);
+	void JumpStarted(const FInputActionValue& value);
+	void JumpEnded(const FInputActionValue& value);
+	void Parry(const FInputActionValue& value);
+	void Attack(const FInputActionValue& value);
+	void RunStarted(const FInputActionValue& value);
+	void RunEnded(const FInputActionValue& value);
+	
 };
