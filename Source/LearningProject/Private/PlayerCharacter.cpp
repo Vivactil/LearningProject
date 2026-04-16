@@ -17,7 +17,7 @@ APlayerCharacter::APlayerCharacter()
 void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-	
+
 	//添加输入上下文映射
 	if (APlayerController* PlayerController = Cast<APlayerController>(Controller))
 	{
@@ -37,7 +37,7 @@ void APlayerCharacter::Tick(float DeltaSeconds)
 void APlayerCharacter::SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
-	
+
 	//初始化输入绑定
 	if (UEnhancedInputComponent* EnhancedInputComponent = CastChecked<UEnhancedInputComponent>(PlayerInputComponent))
 	{
@@ -51,41 +51,61 @@ void APlayerCharacter::SetupPlayerInputComponent(class UInputComponent* PlayerIn
 	}
 }
 
-void APlayerCharacter::Move(const FInputActionValue& value)
+void APlayerCharacter::Move(const FInputActionValue& Value)
 {
-	float moveActionValue = value.Get<float>();
-	if (bIsAlive&&bCanMove)
+	float moveActionValue = Value.Get<float>();
+	if (bIsAlive && bCanMove)
 	{
 		FVector direction = FVector(1.0f, 0.0f, 0.0f);
-		AddMovementInput(direction,moveActionValue);
+		AddMovementInput(direction, moveActionValue);
+		UpdateDirection(moveActionValue);
 	}
 }
 
-void APlayerCharacter::JumpStarted(const FInputActionValue& value)
+void APlayerCharacter::JumpStarted(const FInputActionValue& Value)
 {
-	if (bIsAlive&&bCanMove)
+	if (bIsAlive && bCanMove)
 	{
-		Jump();	
+		Jump();
 	}
 }
 
-void APlayerCharacter::JumpEnded(const FInputActionValue& value)
+void APlayerCharacter::JumpEnded(const FInputActionValue& Value)
 {
 	StopJumping();
 }
 
-void APlayerCharacter::Parry(const FInputActionValue& value)
+void APlayerCharacter::Parry(const FInputActionValue& Value)
 {
 }
 
-void APlayerCharacter::Attack(const FInputActionValue& value)
+void APlayerCharacter::Attack(const FInputActionValue& Value)
 {
 }
 
-void APlayerCharacter::RunStarted(const FInputActionValue& value)
+void APlayerCharacter::RunStarted(const FInputActionValue& Value)
 {
 }
 
-void APlayerCharacter::RunEnded(const FInputActionValue& value)
+void APlayerCharacter::RunEnded(const FInputActionValue& Value)
 {
+}
+
+void APlayerCharacter::UpdateDirection(float MoveDirection)
+{
+	FRotator currentDirection = Controller->GetControlRotation();
+	if (MoveDirection < 0.0f)
+	{
+		if (currentDirection.Yaw != 180.0f)
+		{
+			Controller->SetControlRotation(FRotator(currentDirection.Pitch, 180.0f, currentDirection.Roll));
+		}
+	}
+	else if (MoveDirection > 0.0f)
+	{
+		if (currentDirection.Yaw != 0.0f)
+		{
+			Controller->SetControlRotation(FRotator(currentDirection.Pitch, 0.0f, currentDirection.Roll));
+		}
+	}
 }

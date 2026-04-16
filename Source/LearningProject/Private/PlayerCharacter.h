@@ -55,12 +55,14 @@ public:
 	virtual void Tick( float DeltaSeconds ) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	
-	void Move(const FInputActionValue& value);
-	void JumpStarted(const FInputActionValue& value);
-	void JumpEnded(const FInputActionValue& value);
-	void Parry(const FInputActionValue& value);
-	void Attack(const FInputActionValue& value);
-	void RunStarted(const FInputActionValue& value);
-	void RunEnded(const FInputActionValue& value);
+	void Move(const FInputActionValue& Value);
+	void JumpStarted(const FInputActionValue& Value);
+	void JumpEnded(const FInputActionValue& Value);
+	void Parry(const FInputActionValue& Value);
+	void Attack(const FInputActionValue& Value);
+	void RunStarted(const FInputActionValue& Value);
+	void RunEnded(const FInputActionValue& Value);
+	
+	void UpdateDirection(float MoveDirection);
 	
 };
