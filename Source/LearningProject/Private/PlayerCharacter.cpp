@@ -46,8 +46,6 @@ void APlayerCharacter::SetupPlayerInputComponent(class UInputComponent* PlayerIn
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &APlayerCharacter::JumpEnded);
 		EnhancedInputComponent->BindAction(ParryAction, ETriggerEvent::Triggered, this, &APlayerCharacter::Parry);
 		EnhancedInputComponent->BindAction(AttackAction, ETriggerEvent::Triggered, this, &APlayerCharacter::Attack);
-		EnhancedInputComponent->BindAction(RunAction, ETriggerEvent::Started, this, &APlayerCharacter::RunStarted);
-		EnhancedInputComponent->BindAction(RunAction, ETriggerEvent::Completed, this, &APlayerCharacter::RunEnded);
 	}
 }
 
@@ -80,14 +78,6 @@ void APlayerCharacter::Parry(const FInputActionValue& Value)
 }
 
 void APlayerCharacter::Attack(const FInputActionValue& Value)
-{
-}
-
-void APlayerCharacter::RunStarted(const FInputActionValue& Value)
-{
-}
-
-void APlayerCharacter::RunEnded(const FInputActionValue& Value)
 {
 }
 

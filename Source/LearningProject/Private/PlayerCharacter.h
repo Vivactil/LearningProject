@@ -41,8 +41,6 @@ public:
 	UInputAction* AttackAction;
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	UInputAction* ParryAction;
-	UPROPERTY(EditAnywhere, BlueprintReadOnly)
-	UInputAction* RunAction;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	bool bIsAlive =	true;
@@ -60,8 +58,6 @@ public:
 	void JumpEnded(const FInputActionValue& Value);
 	void Parry(const FInputActionValue& Value);
 	void Attack(const FInputActionValue& Value);
-	void RunStarted(const FInputActionValue& Value);
-	void RunEnded(const FInputActionValue& Value);
 	
 	void UpdateDirection(float MoveDirection);
 	
