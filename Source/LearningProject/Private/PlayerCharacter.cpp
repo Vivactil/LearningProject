@@ -30,6 +30,8 @@ void APlayerCharacter::BeginPlay()
 
 	OnAttackAnimationOverrideEnd.BindUObject(this, &APlayerCharacter::OnAttackOverrideAnimEnd);
 	OnParryAnimationOverrideEnd.BindUObject(this, &APlayerCharacter::OnParryOverrideAnimEnd);
+	
+	AttackCollisionBox->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::AttackBoxOverlapBegin);
 }
 
 void APlayerCharacter::Tick(float DeltaSeconds)
@@ -110,6 +112,15 @@ void APlayerCharacter::OnParryOverrideAnimEnd(bool bCompleted)
 {
 	bCanAttack = true;
 	bCanMove = true;
+}
+
+void APlayerCharacter::AttackBoxOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+}
+
+void APlayerCharacter::EnableAttackCollisionBox(bool bEnable)
+{
 }
 
 void APlayerCharacter::UpdateDirection(float MoveDirection)
