@@ -14,6 +14,8 @@
 #include"InputAction.h"
 #include"Gameframework/Controller.h"
 
+#include "PaperZDAnimInstance.h"
+
 #include "PlayerCharacter.generated.h"
 
 /**
@@ -42,10 +44,17 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	UInputAction* ParryAction;
 	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UPaperZDAnimSequence* AttackAnimSequence;
+	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	bool bIsAlive =	true;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	bool bCanMove =	true;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	bool bCanAttack =	true;
+	
+	FZDOnAnimationOverrideEndSignature OnAnimationOverrideEndDelegate;
 	
 	
 	APlayerCharacter();
@@ -60,5 +69,6 @@ public:
 	void Attack(const FInputActionValue& Value);
 	
 	void UpdateDirection(float MoveDirection);
+	void OnAttackOverrideAnimEnd(bool bCompleted);
 	
 };
