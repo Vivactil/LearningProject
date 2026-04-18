@@ -46,6 +46,8 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	UPaperZDAnimSequence* AttackAnimSequence;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UPaperZDAnimSequence* ParryAnimSequence;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	bool bIsAlive =	true;
@@ -54,7 +56,8 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	bool bCanAttack =	true;
 	
-	FZDOnAnimationOverrideEndSignature OnAnimationOverrideEndDelegate;
+	FZDOnAnimationOverrideEndSignature OnAttackAnimationOverrideEnd;
+	FZDOnAnimationOverrideEndSignature OnParryAnimationOverrideEnd;
 	
 	
 	APlayerCharacter();
@@ -70,5 +73,6 @@ public:
 	
 	void UpdateDirection(float MoveDirection);
 	void OnAttackOverrideAnimEnd(bool bCompleted);
+	void OnParryOverrideAnimEnd(bool bCompleted);
 	
 };

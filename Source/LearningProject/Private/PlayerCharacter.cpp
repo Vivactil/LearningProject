@@ -28,7 +28,8 @@ void APlayerCharacter::BeginPlay()
 		}
 	}
 
-	OnAnimationOverrideEndDelegate.BindUObject(this, &APlayerCharacter::OnAttackOverrideAnimEnd);
+	OnAttackAnimationOverrideEnd.BindUObject(this, &APlayerCharacter::OnAttackOverrideAnimEnd);
+	OnParryAnimationOverrideEnd.BindUObject(this, &APlayerCharacter::OnParryOverrideAnimEnd);
 }
 
 void APlayerCharacter::Tick(float DeltaSeconds)
@@ -77,6 +78,14 @@ void APlayerCharacter::JumpEnded(const FInputActionValue& Value)
 
 void APlayerCharacter::Parry(const FInputActionValue& Value)
 {
+	if (bCanAttack && bCanMove)
+	{
+		bCanAttack = false;
+		bCanMove = false;
+
+		GetAnimInstance()->PlayAnimationOverride(ParryAnimSequence, FName("DefaultSlot"), 1.0f, 0.0f,
+												 OnParryAnimationOverrideEnd);
+	}
 }
 
 void APlayerCharacter::Attack(const FInputActionValue& Value)
@@ -87,11 +96,17 @@ void APlayerCharacter::Attack(const FInputActionValue& Value)
 		bCanMove = false;
 
 		GetAnimInstance()->PlayAnimationOverride(AttackAnimSequence, FName("DefaultSlot"), 1.0f, 0.0f,
-		                                         OnAnimationOverrideEndDelegate);
+		                                         OnAttackAnimationOverrideEnd);
 	}
 }
 
 void APlayerCharacter::OnAttackOverrideAnimEnd(bool bCompleted)
+{
+	bCanAttack = true;
+	bCanMove = true;
+}
+
+void APlayerCharacter::OnParryOverrideAnimEnd(bool bCompleted)
 {
 	bCanAttack = true;
 	bCanMove = true;
