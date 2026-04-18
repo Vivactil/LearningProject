@@ -1,5 +1,12 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
+#include "Camera/CameraComponent.h"
+#include "GameFramework/SpringArmComponent.h"
+#include"EnhancedInputComponent.h"
+#include"EnhancedInputSubsystems.h"
+#include"Components/InputComponent.h"
+#include"InputAction.h"
+#include"Gameframework/Controller.h"
 
 #include "PlayerCharacter.h"
 
