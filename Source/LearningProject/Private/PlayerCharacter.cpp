@@ -1,12 +1,5 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-#include "Camera/CameraComponent.h"
-#include "GameFramework/SpringArmComponent.h"
-#include"EnhancedInputComponent.h"
-#include"EnhancedInputSubsystems.h"
-#include"Components/InputComponent.h"
-#include"InputAction.h"
-#include"Gameframework/Controller.h"
 
 #include "PlayerCharacter.h"
 
@@ -34,6 +27,8 @@ void APlayerCharacter::BeginPlay()
 			Subsystem->AddMappingContext(InputMappingContext, 0);
 		}
 	}
+
+	OnAnimationOverrideEndDelegate.BindUObject(this, &APlayerCharacter::OnAttackOverrideAnimEnd);
 }
 
 void APlayerCharacter::Tick(float DeltaSeconds)
@@ -86,6 +81,20 @@ void APlayerCharacter::Parry(const FInputActionValue& Value)
 
 void APlayerCharacter::Attack(const FInputActionValue& Value)
 {
+	if (bCanAttack && bCanMove)
+	{
+		bCanAttack = false;
+		bCanMove = false;
+
+		GetAnimInstance()->PlayAnimationOverride(AttackAnimSequence, FName("DefaultSlot"), 1.0f, 0.0f,
+		                                         OnAnimationOverrideEndDelegate);
+	}
+}
+
+void APlayerCharacter::OnAttackOverrideAnimEnd(bool bCompleted)
+{
+	bCanAttack = true;
+	bCanMove = true;
 }
 
 void APlayerCharacter::UpdateDirection(float MoveDirection)
