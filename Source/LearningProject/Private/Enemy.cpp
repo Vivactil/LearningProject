@@ -42,16 +42,16 @@ void AEnemy::DetectorOverLapBegin(UPrimitiveComponent* OverlappedComponent, AAct
                                   UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
                                   const FHitResult& SweepResult)
 {
-	if (APlayerCharacter* Player = Cast<APlayerCharacter>(OtherActor))
+	if (APlayerCharacter* player = Cast<APlayerCharacter>(OtherActor))
 	{
-		FollowTarget = Player;
+		FollowTarget = player;
 	}
 }
 
 void AEnemy::DetectorOverLapEnd(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
                                 UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
 {
-	if (APlayerCharacter* Player = Cast<APlayerCharacter>(OtherActor))
+	if (APlayerCharacter* player = Cast<APlayerCharacter>(OtherActor))
 	{
 		FollowTarget = nullptr;
 	}
