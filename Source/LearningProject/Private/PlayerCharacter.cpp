@@ -12,6 +12,9 @@ APlayerCharacter::APlayerCharacter()
 
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Camera->SetupAttachment(SpringArm, USpringArmComponent::SocketName);
+
+	AttackCollisionBox->CreateDefaultSubobject<UCameraComponent>(TEXT("AttackCollisionBox"));
+	AttackCollisionBox->SetupAttachment(RootComponent);
 }
 
 void APlayerCharacter::BeginPlay()
@@ -30,7 +33,7 @@ void APlayerCharacter::BeginPlay()
 
 	OnAttackAnimationOverrideEnd.BindUObject(this, &APlayerCharacter::OnAttackOverrideAnimEnd);
 	OnParryAnimationOverrideEnd.BindUObject(this, &APlayerCharacter::OnParryOverrideAnimEnd);
-	
+
 	AttackCollisionBox->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::AttackBoxOverlapBegin);
 }
 
@@ -86,7 +89,7 @@ void APlayerCharacter::Parry(const FInputActionValue& Value)
 		bCanMove = false;
 
 		GetAnimInstance()->PlayAnimationOverride(ParryAnimSequence, FName("DefaultSlot"), 1.0f, 0.0f,
-												 OnParryAnimationOverrideEnd);
+		                                         OnParryAnimationOverrideEnd);
 	}
 }
 
@@ -115,7 +118,8 @@ void APlayerCharacter::OnParryOverrideAnimEnd(bool bCompleted)
 }
 
 void APlayerCharacter::AttackBoxOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
-	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+                                             UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
+                                             const FHitResult& SweepResult)
 {
 }
 
