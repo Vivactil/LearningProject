@@ -3,6 +3,8 @@
 
 #include "PlayerCharacter.h"
 
+#include "Enemy.h"
+
 APlayerCharacter::APlayerCharacter()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -35,6 +37,7 @@ void APlayerCharacter::BeginPlay()
 	OnParryAnimationOverrideEnd.BindUObject(this, &APlayerCharacter::OnParryOverrideAnimEnd);
 
 	AttackCollisionBox->OnComponentBeginOverlap.AddDynamic(this, &APlayerCharacter::AttackBoxOverlapBegin);
+	EnableAttackCollisionBox(false);
 }
 
 void APlayerCharacter::Tick(float DeltaSeconds)
@@ -99,7 +102,8 @@ void APlayerCharacter::Attack(const FInputActionValue& Value)
 	{
 		bCanAttack = false;
 		bCanMove = false;
-
+		
+		EnableAttackCollisionBox(true);
 		GetAnimInstance()->PlayAnimationOverride(AttackAnimSequence, FName("DefaultSlot"), 1.0f, 0.0f,
 		                                         OnAttackAnimationOverrideEnd);
 	}
@@ -109,6 +113,8 @@ void APlayerCharacter::OnAttackOverrideAnimEnd(bool bCompleted)
 {
 	bCanAttack = true;
 	bCanMove = true;
+
+	EnableAttackCollisionBox(false);
 }
 
 void APlayerCharacter::OnParryOverrideAnimEnd(bool bCompleted)
@@ -121,10 +127,29 @@ void APlayerCharacter::AttackBoxOverlapBegin(UPrimitiveComponent* OverlappedComp
                                              UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep,
                                              const FHitResult& SweepResult)
 {
+	if (AEnemy* enemy = Cast<AEnemy>(OtherActor))
+	{
+		if (OtherComp == enemy->PlayerDetectorSphere)
+		{
+			return;
+		}
+		//TODO:编写造成伤害的代码
+		GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::White, enemy->GetName());
+	}
 }
 
-void APlayerCharacter::EnableAttackCollisionBox(bool bEnable)
+void APlayerCharacter::EnableAttackCollisionBox(bool bEnabled)
 {
+	if (bEnabled)
+	{
+		AttackCollisionBox->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+		AttackCollisionBox->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
+	}
+	else
+	{
+		AttackCollisionBox->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		AttackCollisionBox->SetCollisionResponseToChannel(ECC_Pawn, ECR_Ignore);
+	}
 }
 
 void APlayerCharacter::UpdateDirection(float MoveDirection)
