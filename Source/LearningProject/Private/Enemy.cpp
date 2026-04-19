@@ -25,6 +25,7 @@ void AEnemy::Tick(float DeltaSeconds)
 	if (bIsAlive && FollowTarget)
 	{
 		float moveDirection = (FollowTarget->GetActorLocation().X - GetActorLocation().X) > 0.0f ? 1.0f : -1.0f;
+		UpdateDirection(moveDirection);
 		if (bCanMove && ShouldMoveToTarget())
 		{
 			FVector worldDirection = FVector(1.0f, 0.0f, 0.0f);
@@ -65,4 +66,23 @@ bool AEnemy::ShouldMoveToTarget()
 		bResult = distanceToTarget > StopDistanceToTarget;
 	}
 	return bResult;
+}
+
+void AEnemy::UpdateDirection(float MoveDirection)
+{
+	FRotator currentDirection = GetActorRotation();
+	if (MoveDirection < 0.0f)
+	{
+		if (currentDirection.Yaw != 180.0f)
+		{
+			SetActorRotation(FRotator(currentDirection.Pitch, 180.0f, currentDirection.Roll));
+		}
+	}
+	else if (MoveDirection > 0.0f)
+	{
+		if (currentDirection.Yaw != 0.0f)
+		{
+			SetActorRotation(FRotator(currentDirection.Pitch, 0.0f, currentDirection.Roll));
+		}
+	}
 }
