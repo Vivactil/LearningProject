@@ -44,6 +44,10 @@ void AEnemy::DetectorOverLapBegin(UPrimitiveComponent* OverlappedComponent, AAct
 {
 	if (APlayerCharacter* player = Cast<APlayerCharacter>(OtherActor))
 	{
+		if (OtherComp == player->AttackCollisionBox)
+		{
+			return;
+		}
 		FollowTarget = player;
 	}
 }
@@ -53,6 +57,10 @@ void AEnemy::DetectorOverLapEnd(UPrimitiveComponent* OverlappedComponent, AActor
 {
 	if (APlayerCharacter* player = Cast<APlayerCharacter>(OtherActor))
 	{
+		if (OtherComp == player->AttackCollisionBox)
+		{
+			return;
+		}
 		FollowTarget = nullptr;
 	}
 }
