@@ -103,7 +103,7 @@ void APlayerCharacter::Attack(const FInputActionValue& Value)
 		bCanAttack = false;
 		bCanMove = false;
 		
-		EnableAttackCollisionBox(true);
+		//EnableAttackCollisionBox(true);
 		GetAnimInstance()->PlayAnimationOverride(AttackAnimSequence, FName("DefaultSlot"), 1.0f, 0.0f,
 		                                         OnAttackAnimationOverrideEnd);
 	}
@@ -114,7 +114,7 @@ void APlayerCharacter::OnAttackOverrideAnimEnd(bool bCompleted)
 	bCanAttack = true;
 	bCanMove = true;
 
-	EnableAttackCollisionBox(false);
+	//EnableAttackCollisionBox(false);
 }
 
 void APlayerCharacter::OnParryOverrideAnimEnd(bool bCompleted)
